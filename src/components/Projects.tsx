@@ -1,108 +1,70 @@
-import { projects } from '@/constants/projects'
-import { motion } from 'framer-motion'
+import { projects } from '../constants/content'
+import { SectionTitle } from './SectionTitle'
 
-const colors = [
-	'from-violet-500 to-purple-700',
-	'from-pink-500 to-rose-700',
-	'from-emerald-500 to-teal-700',
-	'from-amber-500 to-orange-700',
-	'from-blue-500 to-indigo-700',
-]
-
-interface ProjectsProps {
-	handleSection: (el: HTMLElement | null, index: number) => void
-}
-
-const firstLetterCapitalize = (word: string) => {
-	return word.charAt(0).toUpperCase() + word.slice(1)
-}
-
-export const Projects: React.FC<ProjectsProps> = ({ handleSection }): React.ReactNode => {
-	return (
-		<section ref={(el) => handleSection(el, 2)} id='projects' className='py-20 md:py-32'>
-			<div className='max-w-7xl mx-auto px-6'>
-				<motion.div
-					initial={{ opacity: 0, y: 20 }}
-					whileInView={{ opacity: 1, y: 0 }}
-					viewport={{ once: true, margin: '-100px' }}
-					transition={{ duration: 0.5 }}
-					className='mb-6 md:mb-16'
+export const Projects = () => (
+	<section id='projects' className='pt-6 pb-16'>
+		<SectionTitle>Projects</SectionTitle>
+		<div className='flex flex-col gap-3'>
+			{projects.map((p) => (
+				<article
+					key={p.name}
+					className='flex flex-wrap gap-5 rounded-2xl border border-line bg-surface p-4'
 				>
-					<h2 className='text-4xl md:text-5xl font-bold tracking-tighter'>Projects</h2>
-				</motion.div>
-
-				<div className='grid gap-32 md:gap-24'>
-					{projects.map((project, index) => (
-						<motion.div
-							key={project.id}
-							initial={{ opacity: 0, y: 40 }}
-							whileInView={{ opacity: 1, y: 0 }}
-							viewport={{ once: true, margin: '-100px' }}
-							transition={{ duration: 0.5, delay: index * 0.1 }}
-							className='grid md:grid-cols-2 gap-8 items-center'
-						>
-							<div className={index % 2 === 1 ? 'md:order-2' : 'md:order-1'}>
-								<h3 className='text-3xl font-bold mb-4 tracking-tight'>
-									{firstLetterCapitalize(project.name)}
-								</h3>
-								<p className='opacity-70 mb-6'>{project.description}</p>
-								<div className='flex flex-wrap gap-2 mb-8'>
-									{project.languages.map((language) => (
-										<span
-											key={language}
-											className='px-4 py-2 text-xs bg-white/50 dark:bg-zinc-800/50 backdrop-blur-sm border border-zinc-300/50 dark:border-zinc-600/50 rounded-full duration-100 font-medium'
+					<div className='relative h-[105px] w-[168px] shrink-0 overflow-hidden rounded-lg border border-line-2 bg-surface-2'>
+						{p.image ? (
+							<img
+								src={p.image}
+								alt={p.alt ?? ''}
+								loading='lazy'
+								className='block h-full w-full object-cover object-left-top'
+							/>
+						) : (
+							<div className='mono whitespace-pre-line p-3.5 text-[11px] leading-relaxed text-body'>
+								{p.code}
+							</div>
+						)}
+					</div>
+					<div className='flex min-w-0 flex-1 basis-[300px] flex-col gap-1.5'>
+						<div className='flex flex-wrap items-baseline justify-between gap-x-3'>
+							<h3 className='text-[17px] font-semibold text-ink'>{p.name}</h3>
+							<span className='mono text-[11px] text-faint'>{p.kind}</span>
+						</div>
+						<p className='text-[15px] leading-relaxed'>{p.description}</p>
+						<div className='mt-1.5 flex flex-wrap items-center justify-between gap-2.5'>
+							<div className='flex flex-wrap gap-1.5'>
+								{p.tags.map((t) => (
+									<span key={t} className='tag'>
+										{t}
+									</span>
+								))}
+							</div>
+							{p.links.length > 0 && (
+								<div className='flex gap-4 text-sm font-medium'>
+									{p.links.map((l) => (
+										<a
+											key={l.href}
+											href={l.href}
+											target='_blank'
+											rel='noreferrer'
+											className='border-b border-dashed border-faint hover:text-ink'
 										>
-											{language}
-										</span>
+											{l.label}
+										</a>
 									))}
 								</div>
-								<div className='flex gap-8'>
-									<motion.a
-										className='group flex items-center gap-2'
-										whileHover={{ x: 5 }}
-										href={project.url}
-										target='_blank'
-										rel='noopener noreferrer'
-									>
-										<span className='font-medium'>View Project</span>
-										<span className='group-hover:translate-x-1 transition-transform'>→</span>
-									</motion.a>
-									<motion.a
-										className='group flex items-center gap-2'
-										whileHover={{ x: 5 }}
-										href={project.github}
-										target='_blank'
-										rel='noopener noreferrer'
-									>
-										<span className='font-medium'>View Code</span>
-										<span className='group-hover:translate-x-1 transition-transform'>→</span>
-									</motion.a>
-								</div>
-							</div>
-
-							<div className={`order-first ${index % 2 === 1 ? 'md:order-1' : 'md:order-2'}`}>
-								<motion.div
-									whileHover={{ scale: 1.03, rotate: 1 }}
-									className='relative aspect-4/3 overflow-hidden rounded-2xl shadow-lg'
-								>
-									<a href={project.url} target='_blank' rel='noopener noreferrer'>
-										<div
-											className={`absolute inset-0 bg-linear-to-br ${colors[index]} opacity-15 rounded-2xl`}
-										/>
-										<img
-											src={project.image}
-											alt={project.name}
-											loading='lazy'
-											decoding='async'
-											className='w-full relative h-full object-contain rounded-2xl'
-										/>
-									</a>
-								</motion.div>
-							</div>
-						</motion.div>
-					))}
-				</div>
-			</div>
-		</section>
-	)
-}
+							)}
+						</div>
+					</div>
+				</article>
+			))}
+		</div>
+		<a
+			href='https://github.com/Ch1py7'
+			target='_blank'
+			rel='noreferrer'
+			className='mt-5 inline-block border-b border-dashed border-faint text-sm'
+		>
+			More experiments on GitHub →
+		</a>
+	</section>
+)
