@@ -86,7 +86,7 @@ export const Contact: React.FC<ContactProps> = ({ handleSection }): React.ReactN
 									<Github className='w-8 h-8' aria-hidden='true' />
 								</motion.a>
 								<motion.a
-									href='https://www.linkedin.com/in/gerardo-bulbsum/'
+									href='https://www.linkedin.com/in/gerardo-dev/'
 									target='_blank'
 									rel='noopener noreferrer'
 									className='opacity-70 hover:text-indigo-500 transition-colors'

@@ -23,7 +23,7 @@ export const Presentation: React.FC<PresentationProps> = ({
 						transition={{ delay: 0.5 }}
 						className='text-5xl md:text-7xl lg:text-8xl font-bold tracking-tighter mb-8 leading-none'
 					>
-						Fullstack Developer
+						Frontend Engineer
 					</motion.h1>
 					<motion.div
 						initial={{ opacity: 0, y: 20 }}
@@ -41,7 +41,7 @@ export const Presentation: React.FC<PresentationProps> = ({
 							.NET
 						</div>
 						<div className='inline-block px-4 py-2 bg-white/50 dark:bg-zinc-800/50 backdrop-blur-sm border border-zinc-300/50 dark:border-zinc-600/50 rounded-full text-xs uppercase tracking-widest font-medium'>
-							Node
+							Next.js
 						</div>
 					</motion.div>
 					<motion.div
@@ -51,13 +51,13 @@ export const Presentation: React.FC<PresentationProps> = ({
 						className='max-w-2xl'
 					>
 						<p className='text-lg md:text-xl opacity-70 mb-4 md:mb-8'>
-							I craft practical digital solutions with a focus on performance, accessibility, and
-							engaging user experiences. My work is about solving real problems, not just following
-							trends.
+							I'm Gerardo, a frontend engineer with 4+ years building complex web apps with React,
+							TypeScript and Next.js. I like strict types, clean code and interfaces that feel
+							instant.
 						</p>
 						<div className='flex flex-wrap gap-4'>
 							<motion.button
-								onClick={() => scrollToSection('experience')}
+								onClick={() => scrollToSection('projects')}
 								className='group relative px-4 py-2 md:px-8 md:py-4 overflow-hidden cursor-pointer rounded-2xl'
 								whileHover={{ scale: 1.02 }}
 							>
@@ -67,16 +67,16 @@ export const Presentation: React.FC<PresentationProps> = ({
 									View Projects
 								</span>
 							</motion.button>
-						<motion.a
-							href='mailto:garcialopezgerardo6612@gmail.com'
-							className='group relative px-4 py-2 md:px-8 md:py-4 overflow-hidden rounded-2xl bg-zinc-100 dark:bg-zinc-800'
-							whileHover={{ scale: 1.02 }}
-						>
-							<span className='absolute inset-0 w-full h-full bg-zinc-800 dark:bg-zinc-100 translate-x-full group-hover:translate-x-0 transition-transform duration-300 rounded-2xl' />
-							<span className='relative font-medium tracking-wider group-hover:text-white dark:group-hover:text-zinc-900 transition-colors duration-300'>
-								Get in Touch
-							</span>
-						</motion.a>
+							<motion.a
+								href='mailto:garcialopezgerardo6612@gmail.com'
+								className='group relative px-4 py-2 md:px-8 md:py-4 overflow-hidden rounded-2xl bg-zinc-100 dark:bg-zinc-800'
+								whileHover={{ scale: 1.02 }}
+							>
+								<span className='absolute inset-0 w-full h-full bg-zinc-800 dark:bg-zinc-100 translate-x-full group-hover:translate-x-0 transition-transform duration-300 rounded-2xl' />
+								<span className='relative font-medium tracking-wider group-hover:text-white dark:group-hover:text-zinc-900 transition-colors duration-300'>
+									Get in Touch
+								</span>
+							</motion.a>
 						</div>
 					</motion.div>
 				</div>
