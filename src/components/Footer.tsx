@@ -19,7 +19,7 @@ export const Footer: React.FC = (): React.ReactNode => {
 							<Github className='w-5 h-5' aria-hidden='true' />
 						</a>
 						<a
-							href='https://www.linkedin.com/in/gerardo-bulbsum/'
+							href='https://www.linkedin.com/in/gerardo-dev/'
 							target='_blank'
 							rel='noopener noreferrer'
 							className='opacity-60 hover:text-indigo-500 transition-colors'
